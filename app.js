@@ -84,6 +84,39 @@ app.delete("/users/:id", (req, res) => {
     });
 });
 
+app.patch("/users/:id",(req,res)=>{
+    const userId = Number(req.params.id)
+    const user = users.find(user => user.id == userId)
+
+    if(!user){
+        res.status(400).json({
+            message:"User not found"
+        })
+    }
+
+    else if(req.username){
+        user.username = req.body.name
+    }
+    else if(req.name){
+        user.name = req.body.name
+    }
+    else if(req.surname){
+        user.surname = req.body.surname
+    }
+    else if(req.age){
+        user.age = req.body.age
+    }
+    else if(req.password){
+        user.password = req.body.password
+    }
+    else{
+        res.status(400).json({
+            message:"unknown parametr to change"
+        })
+    }
+})
+
+
 app.listen(port, () => {
     console.log(`Server is listening on port ${port}`);
 });
